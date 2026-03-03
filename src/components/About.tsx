@@ -22,7 +22,7 @@ const About: FC = () => {
         <div className="about-left">
           <div className="about-img-wrapper">
             <img
-              src="/public/athila.jpg"
+              src="/athila.jpg"
               alt="Profile"
               className="about-img"
             />
