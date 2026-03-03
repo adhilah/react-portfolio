@@ -86,7 +86,7 @@ const About: FC = () => {
 
           {/* Actions */}
           <div className="about-actions">
-            <a href="public/athilauv_CV.pdf" download className="btn-main">
+            <a href="/athilauv_CV.pdf" download className="btn-main">
               Download CV <span className="arrow">↗</span>
             </a>
             <a href="#contact" className="btn-ghost">Let's Talk</a>
