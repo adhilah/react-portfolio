@@ -6,6 +6,7 @@ import Projects from "./components/Projects";
 import Skills from "./components/Skills";
 import Contact from "./components/Contact";
 import About from "./components/About";
+import Journey from "./components/Journey";
 
 const App: FC = () => {
   useScrollReveal(); // ← move it HERE, outside useEffect
@@ -47,9 +48,11 @@ const App: FC = () => {
       <div className="cursor-follower" id="follower" />
       <Navbar />
       <Hero />
+      <About />
+      <Journey />
       <Projects />
       <Skills />
-      <About />
+      
       <Contact />
     </main>
   );

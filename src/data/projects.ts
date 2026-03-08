@@ -2,6 +2,14 @@ import { type Project, type Skill } from "../types";
 
 export const projects: Project[] = [
   {
+  id: 3,
+  title: "SPENDWISE",
+  description: "A sleek Next.js expense tracker with a dark glassmorphism UI, real-time categorization, color-coded Material Symbols icons, and date-grouped entries with confirmation-guarded deletions.",
+  techStack: ["Next.js", "TypeScript", "Tailwind CSS"],
+  liveUrl: "",
+  githubUrl: "https://github.com/adhilah/spendwise",
+},
+  {
     id: 2,
     title: "MAISON BEAN",
     description: "Mobile-first coffee shop e-commerce platform with RBAC authentication, drink customization, real-time price updates, and admin analytics dashboard.",

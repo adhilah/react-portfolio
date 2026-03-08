@@ -1,103 +1,152 @@
 // components/Skills.tsx
-import { type FC, useRef } from "react";
+import { type FC, useEffect, useRef, useState } from "react";
 
 const skillCategories = [
   {
-    category: "Frontend",
     number: "01",
-    desc: "Building fast, responsive UIs",
+    category: "Frontend",
     skills: ["React.js", "TypeScript", "JavaScript", "Tailwind CSS", "HTML5", "CSS3", "Context API", "Responsive Design"],
   },
   {
-    category: "Backend & DB",
     number: "02",
-    desc: "Server-side logic & data management",
-    skills: ["Python", "Django", "MySQL", "REST APIs", "Flutter", "Node.js"],
+    category: "Backend & DB",
+    skills: ["Python", "Django", "MySQL", "REST APIs", "Flutter", "JSON Server"],
   },
   {
-    category: "Languages",
     number: "03",
-    desc: "Core languages I write daily",
+    category: "Languages",
     skills: ["JavaScript", "TypeScript", "Python", "Dart", "SQL", "C", "C++"],
   },
   {
-    category: "Tools",
     number: "04",
-    desc: "Dev environment & workflow",
+    category: "Tools",
     skills: ["Git", "GitHub", "VS Code", "npm", "Chrome DevTools", "Linux", "Agile"],
   },
 ];
 
 const Skills: FC = () => {
-  const sectionRef = useRef<HTMLElement>(null);
-  const total = skillCategories.reduce((acc, c) => acc + c.skills.length, 0);
+  const stickyRef = useRef<HTMLDivElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [progress, setProgress] = useState<number>(0);
+  const [activeIndex, setActiveIndex] = useState<number>(0);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const sticky = stickyRef.current;
+      const track = trackRef.current;
+      if (!sticky || !track) return;
+
+      const rect = sticky.getBoundingClientRect();
+      const totalScroll = sticky.offsetHeight - window.innerHeight;
+      const scrolled = -rect.top;
+      const p = Math.max(0, Math.min(1, scrolled / totalScroll));
+
+      setProgress(p * 100);
+
+      // Translate track horizontally
+      const trackWidth = track.scrollWidth - window.innerWidth;
+      track.style.transform = `translateX(-${p * trackWidth}px)`;
+
+      // Active panel index
+      const index = Math.min(
+        skillCategories.length - 1,
+        Math.floor(p * skillCategories.length)
+      );
+      setActiveIndex(index);
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   return (
-    <section id="skills" className="skills-section" ref={sectionRef}>
+    <div className="skills-sticky-container" ref={stickyRef}>
+      <div className="skills-sticky-inner">
 
-      {/* Header */}
-      <div className="skills-header reveal">
-        <div className="skills-header-left">
-          <p className="skills-eyebrow">What I Know</p>
-          <h2 className="skills-title">SKILLS</h2>
+        {/* Section header */}
+        <div className="skills-header">
+          <p className="section-label">What I Know</p>
+          <h2 className="section-title">SKILLS</h2>
         </div>
-        <p className="skills-header-desc">
-          Technologies and tools I use to build modern, scalable web applications.
-        </p>
-      </div>
 
-      {/* Grid */}
-      <div className="skills-grid reveal">
-        {skillCategories.map((cat) => (
-          <div key={cat.category} className="skills-card">
+        {/* Progress line */}
+        <div className="skills-progress-wrapper">
 
-            {/* Top row */}
-            <div className="skills-card-top">
-              <span className="skills-card-num">{cat.number}</span>
-              <span className="skills-card-desc">{cat.desc}</span>
-            </div>
-
-            {/* Category name */}
-            <h3 className="skills-card-cat">{cat.category}</h3>
-
-            {/* Divider */}
-            <div className="skills-card-line" />
-
-            {/* Chips */}
-            <div className="skills-card-chips">
-              {cat.skills.map((skill) => (
-                <span key={skill} className="skills-chip">{skill}</span>
-              ))}
-            </div>
-
+          {/* Track dots */}
+          <div className="skills-progress-dots">
+            {skillCategories.map((cat, i) => (
+              <div
+                key={cat.category}
+                className={`skills-progress-dot-group ${i <= activeIndex ? "active" : ""}`}
+              >
+                <div className="skills-progress-dot" />
+                <span className="skills-progress-dot-label">{cat.category}</span>
+              </div>
+            ))}
           </div>
-        ))}
-      </div>
 
-      {/* Stat strip */}
-      <div className="skills-stat-strip reveal">
-        <div className="skills-stat-item">
-          <strong>4</strong>
-          <span>Categories</span>
-        </div>
-        <div className="skills-stat-divider" />
-        <div className="skills-stat-item">
-          <strong>{total}+</strong>
-          <span>Technologies</span>
-        </div>
-        <div className="skills-stat-divider" />
-        <div className="skills-stat-item">
-          <strong>1+</strong>
-          <span>Year Using Them</span>
-        </div>
-        <div className="skills-stat-divider" />
-        <div className="skills-stat-item">
-          <strong>2+</strong>
-          <span>Projects Built</span>
-        </div>
-      </div>
+          {/* The line */}
+          <div className="skills-progress-line-bg">
+            <div
+              className="skills-progress-line-fill"
+              style={{ width: `${progress}%` }}
+            />
+          </div>
 
-    </section>
+        </div>
+
+        {/* Horizontal sliding track */}
+        <div className="skills-track-wrapper">
+          <div className="skills-track" ref={trackRef}>
+            {skillCategories.map((cat, i) => (
+              <div
+                key={cat.category}
+                className={`skills-panel ${i === activeIndex ? "skills-panel--active" : ""}`}
+              >
+                <div className="skills-panel-inner">
+
+                  {/* Number + category */}
+                  <div className="skills-panel-header">
+                    <span className="skills-panel-num">{cat.number}</span>
+                    <h3 className="skills-panel-title">{cat.category}</h3>
+                  </div>
+
+                  {/* Divider */}
+                  <div className="skills-panel-divider" />
+
+                  {/* Skills grid */}
+                  <div className="skills-panel-grid">
+                    {cat.skills.map((skill, si) => (
+                      <div
+                        key={skill}
+                        className="skills-panel-item"
+                        style={{ animationDelay: `${si * 0.06}s` }}
+                      >
+                        <span className="skills-panel-item-dot">▹</span>
+                        <span>{skill}</span>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Count */}
+                  <div className="skills-panel-footer">
+                    <span>{cat.skills.length} technologies</span>
+                  </div>
+
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Scroll hint */}
+        <div className="skills-scroll-hint">
+          <span>Scroll to explore</span>
+          <div className="skills-scroll-arrow">↓</div>
+        </div>
+
+      </div>
+    </div>
   );
 };
 

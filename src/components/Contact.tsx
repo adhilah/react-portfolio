@@ -1,6 +1,42 @@
-import { type FC } from "react";
+// components/Contact.tsx
+import { type FC, useState, type ChangeEvent, type FormEvent } from "react";
+
+interface FormData {
+  name: string;
+  email: string;
+  message: string;
+}
+
+interface InfoItem {
+  label: string;
+  value: string;
+  href: string | null;
+}
+
+const infoItems: InfoItem[] = [
+  { label: "Location", value: "Kozhikode, Kerala, India", href: null },
+  { label: "Email", value: "athila@email.com", href: "mailto:athila@email.com" },
+  { label: "Education", value: "BCA — Kannur University (2022–2025)", href: null },
+  { label: "Experience", value: "Frontend Intern @ Bridgeon Solutions LLP", href: null },
+  { label: "Status", value: "Open to full-time opportunities", href: null },
+];
 
 const Contact: FC = () => {
+  const [form, setForm] = useState<FormData>({ name: "", email: "", message: "" });
+  const [sent, setSent] = useState<boolean>(false);
+
+  const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>): void => {
+    const { name, value } = e.target;
+    setForm((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleSubmit = (e: FormEvent<HTMLFormElement>): void => {
+    e.preventDefault();
+    setSent(true);
+    setForm({ name: "", email: "", message: "" });
+    setTimeout(() => setSent(false), 4000);
+  };
+
   return (
     <section id="contact" className="contact-section">
 
@@ -20,26 +56,28 @@ const Contact: FC = () => {
       <div className="contact-grid reveal">
 
         {/* Left — Info */}
-      <div className="contact-info">
-  {[
-    { label: "Location", value: "Kozhikode, Kerala, India", icon: " " },
-    { label: "Education", value: "BCA — Kannur University (2022–2025)", icon: " " },
-    { label: "Experience", value: "Frontend Intern @ Bridgeon Solutions LLP", icon: " " },
-    { label: "Status", value: "Open to full-time opportunities", icon: "🟢" },
-  ].map((item) => (
-    <div key={item.label} className="contact-info-item">
-      <span className="contact-info-icon">{item.icon}</span>
-      <div className="contact-info-text">
-        <label className="contact-info-label">{item.label}</label>
-        <span className="contact-info-value">{item.value}</span>
-      </div>
-    </div>
-  ))}
-</div>
+        <div className="contact-info">
+          {infoItems.map((item) => (
+            <div key={item.label} className="contact-info-item">
+              <label className="contact-info-label">{item.label}</label>
+              {item.href ? (
+                <a href={item.href} className="contact-info-value contact-info-link">
+                  {item.value}
+                </a>
+              ) : (
+                <span className="contact-info-value">{item.value}</span>
+              )}
+            </div>
+          ))}
 
           {/* Social links */}
           {/* <div className="contact-socials">
-            <a href="https://github.com" target="_blank" rel="noopener noreferrer" className="contact-social">
+            
+            <a  href="https://github.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="contact-social"
+            >
               GitHub ↗
             </a>
             <a
@@ -51,7 +89,64 @@ const Contact: FC = () => {
               LinkedIn ↗
             </a>
           </div> */}
-        {/* </div> */}
+        </div>
+
+        {/* Right — Form */}
+        <div className="contact-form-wrapper">
+          {sent ? (
+            <div className="contact-success">
+              <span className="contact-success-icon">✓</span>
+              <div>
+                <strong>Message sent!</strong>
+                <p>I'll get back to you within 24 hours.</p>
+              </div>
+            </div>
+          ) : (
+            <form className="contact-form" onSubmit={handleSubmit}>
+              <div className="form-row">
+                <div className="form-field-group">
+                  <label className="form-label">Name</label>
+                  <input
+                    type="text"
+                    name="name"
+                    value={form.name}
+                    onChange={handleChange}
+                    placeholder="Your name"
+                    required
+                    className="form-field"
+                  />
+                </div>
+                <div className="form-field-group">
+                  <label className="form-label">Email</label>
+                  <input
+                    type="email"
+                    name="email"
+                    value={form.email}
+                    onChange={handleChange}
+                    placeholder="your@email.com"
+                    required
+                    className="form-field"
+                  />
+                </div>
+              </div>
+              <div className="form-field-group">
+                <label className="form-label">Message</label>
+                <textarea
+                  name="message"
+                  value={form.message}
+                  onChange={handleChange}
+                  placeholder="Tell me about your project..."
+                  required
+                  rows={5}
+                  className="form-field form-textarea"
+                />
+              </div>
+              <button type="submit" className="form-submit">
+                Send Message ↗
+              </button>
+            </form>
+          )}
+        </div>
 
       </div>
 
@@ -59,9 +154,9 @@ const Contact: FC = () => {
       <div className="contact-footer reveal">
         <span>© 2025 ATHILA — FRONTEND DEVELOPER</span>
         <div className="footer-links">
-          <a href="https://github.com" className="footer-link">GitHub</a>
-          <a href="https://linkedin.com" className="footer-link footer-link--highlight">LinkedIn</a>
-          <a href="/resume.pdf" className="footer-link">Resume</a>
+          <a href="https://github.com/adhilah" className="footer-link">GitHub</a>
+          <a href="https://www.linkedin.com/in/athilauv/" className="footer-link footer-link--highlight">LinkedIn</a>
+          <a href="/athilauv_CV.pdf" className="footer-link">Resume</a>
         </div>
       </div>
 
