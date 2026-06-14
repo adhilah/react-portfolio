@@ -4,23 +4,96 @@ import { type FC, useEffect, useRef, useState } from "react";
 const skillCategories = [
   {
     number: "01",
-    category: "Frontend",
-    skills: ["React.js", "TypeScript", "JavaScript", "Tailwind CSS", "HTML5", "CSS3", "Context API", "Responsive Design"],
+    category: "Backend",
+    skills: [
+      "ASP.NET Core",
+      ".NET",
+      "REST APIs",
+      "JWT Authentication",
+      "CQRS",
+      "MediatR",
+      "Dependency Injection",
+      "Middleware",
+      "Async/Await",
+    ],
   },
   {
     number: "02",
-    category: "Backend & DB",
-    skills: ["Python", "Django", "MySQL", "REST APIs", "Flutter", "JSON Server"],
+    category: "Database",
+    skills: [
+      "SQL Server",
+      "Entity Framework Core",
+      "LINQ",
+      "MySQL",
+      "Database Design",
+      "Normalization",
+    ],
   },
   {
     number: "03",
-    category: "Languages",
-    skills: ["JavaScript", "TypeScript", "Python", "Dart", "SQL", "C", "C++"],
+    category: "Frontend",
+    skills: [
+      "React.js",
+      "Tailwind CSS",
+      "HTML5",
+      "CSS3",
+      "Axios",
+      "JavaScript",
+    ],
   },
   {
     number: "04",
-    category: "Tools",
-    skills: ["Git", "GitHub", "VS Code", "npm", "Chrome DevTools", "Linux", "Agile"],
+    category: "Architecture",
+    skills: [
+      "Clean Architecture",
+      "Repository Pattern",
+      "Unit of Work",
+      "SOLID Principles",
+      "OOP",
+      "Microservices Concepts",
+    ],
+  },
+  {
+    number: "05",
+    category: "AI & Search",
+    skills: [
+      "RAG Architecture",
+      "Prompt Engineering",
+      "Semantic Search",
+      "Vector Embeddings",
+    ],
+  },
+  {
+    number: "06",
+    category: "Tools & DevOps",
+    skills: [
+      "Git",
+      "GitHub",
+      "Swagger",
+      "VS Code",
+      "Visual Studio",
+      "Docker",
+    ],
+  },
+  {
+    number: "07",
+    category: "Languages",
+    skills: [
+      "C#",
+      "Python",
+      "JavaScript",
+      "SQL",
+    ],
+  },
+  {
+    number: "08",
+    category: "Engineering Practices",
+    skills: [
+      "Debugging",
+      "Code Review",
+      "API Testing",
+      "Software Testing",
+    ],
   },
 ];
 
@@ -48,11 +121,11 @@ const Skills: FC = () => {
       track.style.transform = `translateX(-${p * trackWidth}px)`;
 
       // Active panel index
-      const index = Math.min(
-        skillCategories.length - 1,
-        Math.floor(p * skillCategories.length)
-      );
-      setActiveIndex(index);
+      const index = Math.round(
+  p * (skillCategories.length - 1)
+);
+
+setActiveIndex(index);
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });

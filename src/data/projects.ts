@@ -10,13 +10,23 @@ export const projects: Project[] = [
   githubUrl: "https://github.com/adhilah/spendwise",
 },
   {
-    id: 2,
-    title: "MAISON BEAN",
-    description: "Mobile-first coffee shop e-commerce platform with RBAC authentication, drink customization, real-time price updates, and admin analytics dashboard.",
-    techStack: ["React.js", "JavaScript", "Tailwind CSS", "JSON Server"],
-    liveUrl: "",
-    githubUrl: "https://github.com/adhilah/Maison-Bean",
-  },
+  id: 2,
+  title: "MAISON BEAN",
+  description:
+    "Enterprise-style coffee shop e-commerce platform featuring ASP.NET Core REST APIs, Clean Architecture, CQRS, MediatR, JWT authentication, RBAC, AI-powered recommendations, semantic search, and modern React.js dashboards.",
+  techStack: [
+    "ASP.NET Core",
+    "C#",
+    "React.js",
+    "SQL Server",
+    "EF Core",
+    "CQRS",
+    "MediatR",
+    "JWT"
+  ],
+  liveUrl: "",
+  githubUrl: "https://github.com/adhilah/Maison-Bean",
+},
   {
     id: 1,
     title: "FIT COACH",
@@ -28,16 +38,21 @@ export const projects: Project[] = [
 ];
 
 export const skills: Skill[] = [
-  { name: "React.js", level: "Advanced" },
-  { name: "JavaScript", level: "Advanced" },
-  { name: "TypeScript", level: "Advanced" },
-  { name: "Tailwind CSS", level: "Advanced" },
-  { name: "HTML5 & CSS3", level: "Advanced" },
-  { name: "Context API", level: "Advanced" },
-  { name: "Python", level: "Intermediate" },
-  { name: "Django", level: "Intermediate" },
+  { name: "ASP.NET Core", level: "Advanced" },
+  { name: "C#", level: "Advanced" },
+  { name: "REST APIs", level: "Advanced" },
+  { name: "SQL Server", level: "Advanced" },
+  { name: "Entity Framework Core", level: "Advanced" },
+
+  { name: "Clean Architecture", level: "Intermediate" },
+  { name: "CQRS", level: "Intermediate" },
+  { name: "MediatR", level: "Intermediate" },
+  { name: "JWT Authentication", level: "Intermediate" },
+  { name: "React.js", level: "Intermediate" },
+
+  { name: "Tailwind CSS", level: "Intermediate" },
   { name: "MySQL", level: "Intermediate" },
-  { name: "REST APIs", level: "Intermediate" },
   { name: "Git & GitHub", level: "Intermediate" },
-  { name: "Flutter", level: "Beginner" },
+  { name: "Docker", level: "Beginner" },
+  { name: "RAG & Semantic Search", level: "Beginner" },
 ];

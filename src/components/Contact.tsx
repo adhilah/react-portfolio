@@ -15,9 +15,9 @@ interface InfoItem {
 
 const infoItems: InfoItem[] = [
   { label: "Location", value: "Kozhikode, Kerala, India", href: null },
-  { label: "Email", value: "athila@email.com", href: "mailto:athila@email.com" },
+  { label: "Email", value: "athilauv@gmail.com", href: "mailto:athilauv@gmail.com" },
   { label: "Education", value: "BCA — Kannur University (2022–2025)", href: null },
-  { label: "Experience", value: "Frontend Intern @ Bridgeon Solutions LLP", href: null },
+  { label: "Experience", value: ".Net Developer @ Bridgeon Solutions LLP", href: null },
   { label: "Status", value: "Open to full-time opportunities", href: null },
 ];
 
@@ -152,7 +152,7 @@ const Contact: FC = () => {
 
       {/* Footer strip */}
       <div className="contact-footer reveal">
-        <span>© 2025 ATHILA — FRONTEND DEVELOPER</span>
+        <span>© 2025 ATHILA — .NET DEVELOPER</span>
         <div className="footer-links">
           <a href="https://github.com/adhilah" className="footer-link">GitHub</a>
           <a href="https://www.linkedin.com/in/athilauv/" className="footer-link footer-link--highlight">LinkedIn</a>

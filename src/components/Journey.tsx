@@ -1,145 +1,5 @@
-// // components/Journey.tsx
-// import { type FC } from "react";
-
-// const journeyData = [
-//   {
-//     year: "2022",
-//     side: "left" as const,
-//     items: [
-//       {
-//         title: "Started BCA",
-//         subtitle: "Kannur University",
-//         desc: "Began Bachelor of Computer Applications. Dived into DSA, OOP, Web Technologies, and Software Engineering fundamentals.",
-//       },
-//     ],
-//   },
-//   {
-//   year: "2023",
-//   side: "right" as const,
-//   items: [
-//     {
-//       title: "Industrial Visit — Spectrum Softtech Solutions",
-//       subtitle: "Kerala",
-//       desc: "Participated in a curriculum-based industrial visit to Spectrum Softtech Solutions, the first private-sector IT park in Kerala, gaining exposure to real-world IT environments and development workflows.",
-//       certificate: "/Spectrum_iv.pdf"
-//     },
-//   ],
-// },
-//   {
-//     year: "2024",
-//     side: "left" as const,
-//     items: [
-//       {
-//         title: "Fit Coach",
-//         subtitle: "Academic Project",
-//         desc: "Built a cross-platform fitness club management system with Python, Flutter, and MySQL. Integrated ML meal recommendation engine.",
-//         github: "https://github.com/yourusername/spendwise"
-//       },
-//     ],
-//   },
-//   {
-//     year: "2025",
-//     side: "right" as const,
-//     items: [
-//       {
-//         title: "Graduated BCA",
-//         subtitle: "Kannur University",
-//         desc: "Successfully completed Bachelor of Computer Applications with strong foundation in problem solving, web tech, and version control.",
-//       },
-//       {
-//         title: "Frontend Developer Intern",
-//         subtitle: "Bridgeon Solutions LLP",
-//         desc: "Built responsive React.js UIs with Tailwind CSS. Integrated REST APIs, implemented Context API, and worked in Agile workflow.",
-//       },
-//       {
-//         title: "Maison Bean",
-//         subtitle: "E-Commerce Platform",
-//         desc: "Developed mobile-first coffee shop e-commerce app with RBAC auth, drink customization, real-time pricing, and admin analytics.",
-//         github: "https://github.com/yourusername/spendwise",
-//       demo: "https://spendwise.vercel.app"
-//       },
-//     ],
-//   },
-//   {
-//   year: "2026",
-//   side: "left" as const,
-//   items: [
-//     {
-//       title: "SpendWise",
-//       subtitle: "Expense Tracker",
-//       desc: "SpendWise is a Next.js expense tracker with a dark glassmorphism UI, featuring real-time categorization, color-coded Material Symbols icons, and date-grouped entries. Built with TypeScript for type safety, it delivers a polished, production-ready experience with thoughtful UX details like smart date labels and confirmation-guarded deletions.",
-//       github: "https://github.com/yourusername/spendwise",
-//       demo: "https://spendwise.vercel.app"
-//     },
-//   ],
-// },
-//   {
-//     year: "Present",
-//     side: "right" as const,
-//     items: [
-//       {
-//         title: "Open to Opportunities",
-//         subtitle: "Full-time Frontend Roles",
-//         desc: "Actively seeking full-time frontend developer roles. Focused on React.js, TypeScript, and building impactful web applications.",
-//       },
-//     ],
-//   },
-// ];
-
-// const Journey: FC = () => {
-//   return (
-//     <section id="journey" className="journey-section">
-
-//       {/* Header */}
-//       <div className="journey-header reveal">
-//         <p className="section-label">How I got here</p>
-//         <h2 className="section-title">MY <span>JOURNEY</span></h2>
-//       </div>
-
-//       {/* Timeline */}
-//       <div className="journey-timeline">
-
-//         {/* Center line */}
-//         <div className="journey-center-line" />
-
-//         {journeyData.map((block, bi) => (
-//           <div key={bi} className={`journey-block journey-block--${block.side}`}>
-
-//             {/* Year badge */}
-//             <div className="journey-year-wrap">
-//               <div className="journey-year-dot" />
-//               <span className="journey-year">{block.year}</span>
-//             </div>
-
-//             {/* Cards */}
-//             <div className="journey-cards">
-//               {block.items.map((item, ii) => (
-//                 <div key={ii} className="journey-card reveal">
-//                   <div className="journey-card-top">
-//                     <h3 className="journey-card-title">{item.title}</h3>
-//                     <span className="journey-card-sub">{item.subtitle}</span>
-//                   </div>
-//                   <p className="journey-card-desc">{item.desc}</p>
-//                   <div className="journey-card-line" />
-//                 </div>
-//               ))}
-//             </div>
-
-//           </div>
-//         ))}
-
-//       </div>
-//     </section>
-//   );
-// };
-
-// export default Journey;
-
-
-
 import { type FC } from "react";
 import { FaGithub, FaExternalLinkAlt, FaFilePdf } from "react-icons/fa";
-// import "./Journey.css";
 
 interface JourneyItem {
   title: string;
@@ -188,7 +48,7 @@ const journeyData: JourneyBlock[] = [
         title: "Fit Coach",
         subtitle: "Academic Project",
         desc: "Built a cross-platform fitness club management system with Python, Flutter, and MySQL. Integrated ML meal recommendation engine.",
-        github: "https://github.com/yourusername/fit-coach",
+        github: "https://github.com/adhilah/fitcoach",
       },
     ],
   },
@@ -202,17 +62,16 @@ const journeyData: JourneyBlock[] = [
         desc: "Successfully completed Bachelor of Computer Applications with strong foundation in problem solving, web tech, and version control.",
       },
       {
-        title: "Frontend Developer Intern",
-        subtitle: "Bridgeon Solutions LLP",
-        desc: "Built responsive React.js UIs with Tailwind CSS. Integrated REST APIs, Context API, and worked in Agile workflow.",
-      },
+  title: ".NET Developer",
+  subtitle: "Bridgeon Solutions LLP",
+  desc: "Built and maintained ASP.NET Core applications, developed RESTful APIs, worked with PostgreSQL and Entity Framework Core, and collaborated in Agile teams.",
+},
       {
-        title: "Maison Bean",
-        subtitle: "E-Commerce Platform",
-        desc: "Mobile-first coffee shop e-commerce app with RBAC auth, drink customization, real-time pricing, and admin analytics.",
-        github: "https://github.com/yourusername/maison-bean",
-        demo: "https://maisonbean.vercel.app",
-      },
+  title: "Maison Bean",
+  subtitle: "Enterprise Coffee Shop Management System",
+  desc: "Engineered a full-stack application with ASP.NET Core, PostgreSQL, and Clean Architecture. Features include JWT-based authentication, role-based authorization, product customization, order management, caching, and analytics dashboards for administrators.",
+  github: "https://github.com/adhilah/Maison_Bean_updated",
+},
     ],
   },
   {
@@ -223,8 +82,8 @@ const journeyData: JourneyBlock[] = [
         title: "SpendWise",
         subtitle: "Expense Tracker",
         desc: "Next.js expense tracker with dark glassmorphism UI, real-time categorization, Material Symbols icons, and date-grouped entries.",
-        github: "https://github.com/yourusername/spendwise",
-        demo: "spend-wise-qrmgl3vq0-athila-uvs-projects.vercel.app",
+        github: "https://github.com/adhilah/SpendWise",
+        //demo: "spend-wise-qrmgl3vq0-athila-uvs-projects.vercel.app",
       },
     ],
   },
@@ -233,10 +92,11 @@ const journeyData: JourneyBlock[] = [
     side: "right",
     items: [
       {
-        title: "Open to Opportunities",
-        subtitle: "Full-time Frontend Roles",
-        desc: "Actively seeking full-time frontend developer roles. Focused on React.js, TypeScript, and impactful web applications.",
-      },
+  title: "Open to Opportunities",
+  subtitle: "Full-Stack .NET Developer Roles",
+  desc: "Actively seeking full-time .NET developer roles. Focused on ASP.NET Core, C#, SQLServer, and building scalable, high-performance web applications.",
+  //resume:
+},
     ],
   },
 ];
