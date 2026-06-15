@@ -64,12 +64,12 @@ const journeyData: JourneyBlock[] = [
       {
   title: ".NET Developer",
   subtitle: "Bridgeon Solutions LLP",
-  desc: "Built and maintained ASP.NET Core applications, developed RESTful APIs, worked with PostgreSQL and Entity Framework Core, and collaborated in Agile teams.",
+  desc: "Built and maintained ASP.NET Core applications, developed RESTful APIs, worked with SQLServer and Entity Framework Core, and collaborated in Agile teams.",
 },
       {
   title: "Maison Bean",
   subtitle: "Enterprise Coffee Shop Management System",
-  desc: "Engineered a full-stack application with ASP.NET Core, PostgreSQL, and Clean Architecture. Features include JWT-based authentication, role-based authorization, product customization, order management, caching, and analytics dashboards for administrators.",
+  desc: "Engineered a full-stack application with ASP.NET Core, SQLServer, and Clean Architecture. Features include JWT-based authentication, role-based authorization, product customization, order management, caching, and analytics dashboards for administrators.",
   github: "https://github.com/adhilah/Maison_Bean_updated",
 },
     ],
