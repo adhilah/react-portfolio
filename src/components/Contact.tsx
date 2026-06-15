@@ -77,7 +77,7 @@ const Contact: FC = () => {
           <span>IN MIND?</span>
         </h2>
         <p className="contact-sub">
-          I'm currently open to full-time frontend roles and freelance projects.
+          I'm currently open to full-time .net and full stack and developer roles.
           Drop me a message and I'll get back to you within 24 hours.
         </p>
       </div>
@@ -171,7 +171,7 @@ const Contact: FC = () => {
                 />
               </div>
               <button type="submit" className="form-submit">
-                Send Message ↗
+                Send Message
               </button>
             </form>
           )}
