@@ -29,13 +29,12 @@ const About: FC = () => {
 
         {/* Left */}
         <div className="about-left animate-scale-up">
-          <div className="about-img-wrapper relative group rounded-3xl overflow-hidden shadow-2xl shadow-cyan-900/40 border-2 border-cyan-500/20 transition-all duration-700 hover:border-cyan-400/50">
-
+         <div className="about-img-wrapper h-[500px] md:h-[600px] relative group rounded-3xl overflow-hidden">
             <img
-              src="/athila.jpg"
-              alt="Athila UV"
-              className="about-img w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
-            />
+  src="/athila.PNG"
+  alt="Athila UV"
+  className="about-img w-full h-full object-cover -translate-y-20 transition-transform duration-1000 group-hover:scale-105"
+/>
 
             <div className="about-img-overlay absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 

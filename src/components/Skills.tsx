@@ -133,7 +133,7 @@ setActiveIndex(index);
   }, []);
 
   return (
-    <div className="skills-sticky-container" ref={stickyRef}>
+    <div id="skills" className="skills-sticky-container" ref={stickyRef}>
       <div className="skills-sticky-inner">
 
         {/* Section header */}

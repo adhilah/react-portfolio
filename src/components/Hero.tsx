@@ -81,7 +81,7 @@ const Hero: FC = () => {
           <a href="#projects" className="cta-primary">
             View Projects <span>↗</span>
           </a>
-          <a href="/resume.pdf" download className="cta-secondary">
+          <a href="/Athila_UV_Resume.pdf" download className="cta-secondary">
             Download Resume
           </a>
         </div>

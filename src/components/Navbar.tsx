@@ -1,4 +1,3 @@
-// components/Navbar.tsx
 import { type FC, useState, useEffect } from "react";
 
 const navLinks = [

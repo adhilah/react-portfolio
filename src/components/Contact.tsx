@@ -1,5 +1,5 @@
-// components/Contact.tsx
 import { type FC, useState, type ChangeEvent, type FormEvent } from "react";
+import emailjs from "@emailjs/browser";
 
 interface FormData {
   name: string;
@@ -30,12 +30,41 @@ const Contact: FC = () => {
     setForm((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>): void => {
-    e.preventDefault();
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
+  e.preventDefault();
+
+  try {
+    // Email to you
+    await emailjs.send(
+      "service_her8jxg",
+      "template_nk5r5q4",
+      {
+        name: form.name,
+        email: form.email,
+        message: form.message,
+      },
+      "PpNlXyE8dg7NTVbkL"
+    );
+
+    // Auto reply to sender
+    await emailjs.send(
+      "service_her8jxg",
+      "template_nk5r5q4",
+      {
+        name: form.name,
+        email: form.email,
+      },
+      "PpNlXyE8dg7NTVbkL"
+    );
+
     setSent(true);
     setForm({ name: "", email: "", message: "" });
+
     setTimeout(() => setSent(false), 4000);
-  };
+  } catch (error) {
+    console.error(error);
+  }
+};
 
   return (
     <section id="contact" className="contact-section">
@@ -152,11 +181,11 @@ const Contact: FC = () => {
 
       {/* Footer strip */}
       <div className="contact-footer reveal">
-        <span>© 2025 ATHILA — .NET DEVELOPER</span>
+        <span>© 2026 ATHILA — .NET DEVELOPER</span>
         <div className="footer-links">
           <a href="https://github.com/adhilah" className="footer-link">GitHub</a>
           <a href="https://www.linkedin.com/in/athilauv/" className="footer-link footer-link--highlight">LinkedIn</a>
-          <a href="/athilauv_CV.pdf" className="footer-link">Resume</a>
+          <a href="/Athila_UV_Resume.pdf" className="footer-link">Resume</a>
         </div>
       </div>
 
