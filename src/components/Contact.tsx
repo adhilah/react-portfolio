@@ -14,7 +14,7 @@ interface InfoItem {
 }
 
 const infoItems: InfoItem[] = [
-  { label: "Location", value: "Kozhikode, Kerala, India", href: null },
+  { label: "Location", value: "Abu Dhabi, UAE", href: null },
   { label: "Email", value: "athilauv@gmail.com", href: "mailto:athilauv@gmail.com" },
   { label: "Education", value: "BCA — Kannur University (2022–2025)", href: null },
   { label: "Experience", value: ".Net Developer @ Bridgeon Solutions LLP", href: null },
@@ -99,25 +99,7 @@ const Contact: FC = () => {
             </div>
           ))}
 
-          {/* Social links */}
-          {/* <div className="contact-socials">
-            
-            <a  href="https://github.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="contact-social"
-            >
-              GitHub ↗
-            </a>
-            <a
-              href="https://linkedin.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="contact-social contact-social--highlight"
-            >
-              LinkedIn ↗
-            </a>
-          </div> */}
+         
         </div>
 
         {/* Right — Form */}
