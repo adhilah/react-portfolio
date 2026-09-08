@@ -79,11 +79,6 @@ const journeyData: JourneyBlock[] = [
         desc: "Next.js expense tracker with dark glassmorphism UI, real-time categorization, Material Symbols icons, and date-grouped entries.",
         github: "https://github.com/athilauv/SpendWise",
       },
-    ],
-  },
-  {
-    year: "2026",
-    items: [
       {
         title: "TechLoop",
         subtitle: "Developer Learning Platform",
