@@ -19,7 +19,7 @@ const Navbar: FC = () => {
 
   return (
     <nav className={`navbar ${scrolled ? "navbar--scrolled" : ""}`}>
-      <a href="#hero" className="nav-logo">ATHILA.</a>
+      <a href="#hero" className="nav-logo">Athila</a>
 
       {/* Desktop Links */}
       <ul className="nav-links">

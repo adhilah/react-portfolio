@@ -2,12 +2,30 @@ import { type Project, type Skill } from "../types";
 
 export const projects: Project[] = [
   {
+    id: 4,
+    title: "TECHLOOP",
+    description:
+        "A developer learning platform that brings together coding education, programming practice, technology contributions, and technical discussions, built with ASP.NET Core, React, TypeScript, Dapper, and PostgreSQL.",
+    techStack: [
+      "ASP.NET Core",
+      "C#",
+      "React.js",
+      "PostgreSQL",
+      "Dapper",
+      "CQRS",
+      "MediatR",
+      "JWT"
+    ],
+    liveUrl: "",
+    githubUrl: "https://github.com/athilauv/TechLoop",
+  },
+    {
   id: 3,
   title: "SPENDWISE",
   description: "A sleek Next.js expense tracker with a dark glassmorphism UI, real-time categorization, color-coded Material Symbols icons, and date-grouped entries with confirmation-guarded deletions.",
   techStack: ["Next.js", "TypeScript", "Tailwind CSS"],
   liveUrl: "",
-  githubUrl: "https://github.com/adhilah/spendwise",
+  githubUrl: "https://github.com/athilauv/spendwise",
 },
   {
   id: 2,
@@ -25,7 +43,7 @@ export const projects: Project[] = [
     "JWT"
   ],
   liveUrl: "",
-  githubUrl: "https://github.com/adhilah/Maison-Bean",
+  githubUrl: "https://github.com/athilauv/Maison-Bean",
 },
   {
     id: 1,
@@ -33,7 +51,7 @@ export const projects: Project[] = [
     description: "Cross-platform fitness club management system with ML meal recommendations, real-time chat, multi-role dashboards, and automated membership management.",
     techStack: ["Python", "Flutter", "MySQL"],
     liveUrl: "",
-    githubUrl: "https://github.com/adhilah/fitcoach",
+    githubUrl: "https://github.com/athilauv/fitcoach",
   },
 ];
 

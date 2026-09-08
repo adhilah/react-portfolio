@@ -1,4 +1,3 @@
-// components/ProjectCard.tsx
 import { type FC } from "react";
 import { type Project } from "../types";
 

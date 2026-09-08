@@ -1,4 +1,3 @@
-// components/Skills.tsx
 import { type FC, useEffect, useRef, useState } from "react";
 
 const skillCategories = [
@@ -22,7 +21,9 @@ const skillCategories = [
     category: "Database",
     skills: [
       "SQL Server",
+      "PostgreSQL",
       "Entity Framework Core",
+      "Dapper",
       "LINQ",
       "MySQL",
       "Database Design",
@@ -39,6 +40,7 @@ const skillCategories = [
       "CSS3",
       "Axios",
       "JavaScript",
+      "TypesScript",
     ],
   },
   {
@@ -73,6 +75,7 @@ const skillCategories = [
       "VS Code",
       "Visual Studio",
       "Docker",
+      "JetBrain",
     ],
   },
   {
@@ -82,6 +85,7 @@ const skillCategories = [
       "C#",
       "Python",
       "JavaScript",
+      "TypesScript",
       "SQL",
     ],
   },
@@ -138,8 +142,8 @@ setActiveIndex(index);
 
         {/* Section header */}
         <div className="skills-header">
-          <p className="section-label">What I Know</p>
-          <h2 className="section-title">SKILLS</h2>
+          <p className="section-label">What I know</p>
+          <h2 className="section-title">Skills</h2>
         </div>
 
         {/* Progress line */}
